@@ -48,9 +48,26 @@ public class IndexControlador {
             this.cuentas.add(this.cuentaSeleccionada);
             FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Cuenta agregada correctamente"));
         }
+        else { // Actualizar (update)
+            this.cuentaServicio.guardarCuenta(this.cuentaSeleccionada);
+            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Cuenta actualizada correctamente"));
+        }
         // Ocultamos la ventana
         PrimeFaces.current().executeScript("PF('ventanaModalCuenta').hide()");
         // Actualizar la tabla
+        PrimeFaces.current().ajax().update("form-cuentas:mensajes", "form-cuentas:cuentas-tabla");
+        // Reset del objeto seleccionado de la tabla
+        this.cuentaSeleccionada = null;
+    }
+
+    public void eliminarCuenta(){
+        logger.info("Cuenta a eliminar: " + this.cuentaSeleccionada);
+        this.cuentaServicio.eliminarCuenta(this.cuentaSeleccionada);
+        // Eliminar registro de la lista de cuentas
+        this.cuentas.remove(this.cuentaSeleccionada);
+        // Reset del objeto seleccionado de la tabla
+        this.cuentaSeleccionada = null;
+        FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Cuenta eliminada"));
         PrimeFaces.current().ajax().update("form-cuentas:mensajes", "form-cuentas:cuentas-tabla");
     }
 
